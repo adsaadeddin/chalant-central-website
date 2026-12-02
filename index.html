@@ -249,11 +249,11 @@
 
     <!-- ===== 5. Catering quote form ===== -->
     <section class="section quote" id="quote" aria-labelledby="quote-title">
-      <div class="container quote-grid">
+      <div class="container quote-wrap">
         <div class="quote-intro reveal">
-          <p class="eyebrow">Catering quote</p>
-          <h2 id="quote-title">Let's make your event <em>a little more chalant.</em></h2>
-          <p>Tell us about your event and we'll reply with availability and a tailored quote, usually within 48 hours.</p>
+          <p class="eyebrow eyebrow--spark"><span aria-hidden="true">✦</span> Book the cart</p>
+          <h2 id="quote-title">Let's make your event <em>a little more Chalant.</em></h2>
+          <p>Tell us what you're celebrating, and we'll take care of the good sips, sweet treats and Chalant energy.</p>
           <p class="quote-alt">Prefer email? <a href="mailto:chalantcentral@gmail.com">chalantcentral@gmail.com</a></p>
         </div>
 
@@ -264,30 +264,37 @@
         -->
         <form class="quote-form reveal" id="quote-form"
               action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
-          <input type="hidden" name="_subject" value="New catering quote request – chalantcentral.com">
+          <input type="hidden" name="_subject" value="New catering inquiry – chalantcentral.com">
           <!-- Honeypot field: bots fill it in and humans never see it -->
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+          <h3 class="form-step">1. Let's meet</h3>
           <div class="field">
-            <label for="f-name">Name <span aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <label for="f-name">Full name <span aria-hidden="true">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
           </div>
           <div class="field">
             <label for="f-email">Email <span aria-hidden="true">*</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="Email address" required>
           </div>
           <div class="field">
-            <label for="f-phone">Phone</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number">
           </div>
+          <div class="field">
+            <label for="f-org">Organization (if applicable)</label>
+            <input id="f-org" name="organization" type="text" autocomplete="organization" placeholder="Organization name">
+          </div>
+
+          <h3 class="form-step">2. Tell us about your event</h3>
           <div class="field">
             <label for="f-type">Event type <span aria-hidden="true">*</span></label>
             <select id="f-type" name="event_type" required>
-              <option value="">Select one…</option>
+              <option value="">Select event</option>
               <option>Wedding</option>
               <option>Corporate event</option>
               <option>Private celebration</option>
-              <option>Large-scale event</option>
+              <option>Community or large-scale event</option>
               <option>Other</option>
             </select>
           </div>
@@ -296,28 +303,80 @@
             <input id="f-date" name="event_date" type="date" required>
           </div>
           <div class="field">
-            <label for="f-guests">Guest count <span aria-hidden="true">*</span></label>
-            <input id="f-guests" name="guest_count" type="number" min="1" inputmode="numeric" required>
+            <label for="f-start">Service start time <span aria-hidden="true">*</span></label>
+            <input id="f-start" name="start_time" type="text" placeholder="e.g. 2:00 PM" required>
+          </div>
+          <div class="field">
+            <label for="f-end">Service end time <span aria-hidden="true">*</span></label>
+            <input id="f-end" name="end_time" type="text" placeholder="e.g. 4:00 PM" required>
           </div>
           <div class="field field--full">
-            <label for="f-location">Location <span aria-hidden="true">*</span></label>
-            <input id="f-location" name="location" type="text" placeholder="Venue name or city" required>
+            <label for="f-location">Venue name and full address <span aria-hidden="true">*</span></label>
+            <input id="f-location" name="location" type="text" autocomplete="street-address" placeholder="Street address, city and postal code" required>
           </div>
-
-          <fieldset class="field field--full checks">
-            <legend>Items wanted</legend>
-            <label><input type="checkbox" name="items" value="Coffee & Matcha"> Coffee &amp; Matcha</label>
-            <label><input type="checkbox" name="items" value="Cakesicles"> Cakesicles</label>
-            <label><input type="checkbox" name="items" value="Hot Chocolate"> Hot Chocolate</label>
+          <div class="field">
+            <label for="f-guests">Estimated guest count <span aria-hidden="true">*</span></label>
+            <input id="f-guests" name="guest_count" type="number" min="1" inputmode="numeric" placeholder="Number of guests" required>
+          </div>
+          <div class="field">
+            <label for="f-setup">Event setup <span aria-hidden="true">*</span></label>
+            <select id="f-setup" name="event_setup" required>
+              <option value="">Select one</option>
+              <option>Indoor</option>
+              <option>Outdoor</option>
+              <option>Indoor &amp; outdoor</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <fieldset class="field field--full choices choices--inline">
+            <legend>Access to a power outlet?</legend>
+            <label><input type="radio" name="power" value="Yes"> Yes</label>
+            <label><input type="radio" name="power" value="No"> No</label>
+            <label><input type="radio" name="power" value="Unsure"> Unsure</label>
           </fieldset>
 
+          <fieldset class="field field--full choices">
+            <legend class="form-step">3. What are you craving?</legend>
+            <label><input type="checkbox" name="items" value="Chalant Coffee"> Chalant Coffee</label>
+            <label><input type="checkbox" name="items" value="Chalant Matcha"> Chalant Matcha</label>
+            <label><input type="checkbox" name="items" value="Chalant Duo — Coffee & Matcha"> Chalant Duo — Coffee &amp; Matcha</label>
+            <label><input type="checkbox" name="items" value="Chalant Bites — Cakesicles"> Chalant Bites — Cakesicles</label>
+            <label><input type="checkbox" name="items" value="The Cozy Side — Hot Chocolate"> The Cozy Side — Hot Chocolate</label>
+            <label><input type="checkbox" name="items" value="Not sure yet"> Not sure yet</label>
+          </fieldset>
+
+          <fieldset class="field field--full choices">
+            <legend class="form-step">4. Make it yours</legend>
+            <label><input type="checkbox" name="addons" value="Personalized cup stickers"> Personalized cup stickers</label>
+            <label><input type="checkbox" name="addons" value="Custom drink menu"> Custom drink menu</label>
+            <label><input type="checkbox" name="addons" value="Custom flavours"> Custom flavours</label>
+            <label><input type="checkbox" name="addons" value="Themed cakesicles"> Themed cakesicles</label>
+            <label><input type="checkbox" name="addons" value="Additional service hours"> Additional service hours</label>
+          </fieldset>
           <div class="field field--full">
-            <label for="f-message">Message</label>
-            <textarea id="f-message" name="message" rows="4" placeholder="Timing, theme, dietary needs, anything we should know"></textarea>
+            <label for="f-dietary">Dietary requirements or allergies</label>
+            <textarea id="f-dietary" name="dietary" rows="2" placeholder="Any accommodations we should know about?"></textarea>
+          </div>
+          <div class="field field--full">
+            <label for="f-message">Tell us your vision</label>
+            <textarea id="f-message" name="message" rows="3" placeholder="Your theme, colours, special requests or anything else…"></textarea>
+          </div>
+          <div class="field field--full">
+            <label for="f-source">How did you hear about Chalant?</label>
+            <select id="f-source" name="heard_from">
+              <option value="">Select one</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>Friend or family</option>
+              <option>Saw the cart at an event</option>
+              <option>Google search</option>
+              <option>Other</option>
+            </select>
           </div>
 
           <div class="field--full form-foot">
-            <button class="btn" type="submit">Send Quote Request</button>
+            <button class="btn form-submit" type="submit">Let's Get Chalant <span aria-hidden="true">→</span></button>
+            <p class="form-note">Submitting an inquiry does not confirm your booking.</p>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -329,7 +388,7 @@
       <div class="container">
         <header class="section-head reveal">
           <p class="eyebrow">Gallery</p>
-          <h2 id="gallery-title">Poured, torched &amp; <em>enjoyed.</em></h2>
+          <h2 id="gallery-title">Life through <em>a Chalant lens.</em></h2>
         </header>
 
         <!-- Each button opens the lightbox. data-full = large version -->

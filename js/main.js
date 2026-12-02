@@ -116,21 +116,32 @@
 
   // Build a plain-text summary for the mailto fallback
   const buildMailto = (data) => {
-    const items = data.getAll('items').join(', ') || 'Not specified';
+    const list = (k) => data.getAll(k).join(', ') || '-';
+    const v = (k) => data.get(k) || '-';
     const lines = [
-      `Name: ${data.get('name')}`,
-      `Email: ${data.get('email')}`,
-      `Phone: ${data.get('phone') || '-'}`,
-      `Event type: ${data.get('event_type')}`,
-      `Event date: ${data.get('event_date')}`,
-      `Guest count: ${data.get('guest_count')}`,
-      `Location: ${data.get('location')}`,
-      `Items wanted: ${items}`,
+      `Name: ${v('name')}`,
+      `Email: ${v('email')}`,
+      `Phone: ${v('phone')}`,
+      `Organization: ${v('organization')}`,
       '',
-      `Message:`,
-      data.get('message') || '-',
+      `Event type: ${v('event_type')}`,
+      `Event date: ${v('event_date')}`,
+      `Service time: ${v('start_time')} to ${v('end_time')}`,
+      `Venue: ${v('location')}`,
+      `Guest count: ${v('guest_count')}`,
+      `Event setup: ${v('event_setup')}`,
+      `Power outlet: ${v('power')}`,
+      '',
+      `Craving: ${list('items')}`,
+      `Add-ons: ${list('addons')}`,
+      `Dietary needs: ${v('dietary')}`,
+      '',
+      'Vision:',
+      v('message'),
+      '',
+      `Heard about us: ${v('heard_from')}`,
     ];
-    const subject = `Catering quote request – ${data.get('event_type')} on ${data.get('event_date')}`;
+    const subject = `Catering inquiry – ${data.get('event_type')} on ${data.get('event_date')}`;
     return `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
