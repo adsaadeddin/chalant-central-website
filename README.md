@@ -1,6 +1,6 @@
 # Chalant Central — website
 
-Static site with no build step. To preview it, open `index.html` in a browser. To publish it, upload these files to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages), then point `chalantcentral.com` at it.
+Static site with no build step. To preview it, open `index.html` in a browser. To publish it, upload these files to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages), then point `chalantcentral.ca` at it.
 
 ```
 index.html        page markup (all sections)
@@ -18,7 +18,7 @@ images/           web-optimised photos (originals stay in Assets/Images)
 4. In `index.html`, search for `YOUR_FORM_ID` and replace it with your ID:
    `action="https://formspree.io/f/abcdwxyz"`
 5. Publish the site, send a test request and check the inbox (and spam folder the first time).
-6. Optional: in Formspree → Settings, add `chalantcentral.com` under allowed domains.
+6. Optional: in Formspree → Settings, add `chalantcentral.ca` under allowed domains.
 
 The free plan includes 50 submissions a month.
 
